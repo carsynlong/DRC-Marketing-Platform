@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weekly Content Run Sheet</title>
+<meta name="claude:search" content="A weekly content run sheet for social carousels and blog posts across two brands. Each week alternates between a direct-to-consumer and a wholesale focus; pieces move through a flowchart from drafting to approval, Drive filing and posting, beside a day-by-day checklist. Similar to an agency traffic sheet or content calendar with an approval workflow.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style id="css">
+/* VOICE work: a calm, dense run sheet for one marketer and an approver
+   IDEA an agency traffic sheet: every piece is a job ticket moving station to station
+   PICTURE the approval flowchart itself, stations in a row, each piece a token sitting at its station
+   COLOUR white and black, one full-width field per week type: mint for DTC, sky for wholesale; brick for "waiting on someone"
+   TYPE Space Grotesk 700 + Inter
+   LAYOUT laptop: header, focus band with flow, then pieces beside the day checklist; phone: everything stacks */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0f0e);--ink:light-dark(#0b0c0c,#eef1ef);--mute:light-dark(#5b615e,#9aa29e);--line:light-dark(#dfe3e1,#2a2f2c);--panel:light-dark(#f6f7f6,#161a18);--dtc:light-dark(#b8f5d0,#123d27);--whs:light-dark(#c4e3ff,#102c45);--hot:#c8371e;--ok:light-dark(#0f7a43,#6fe0a3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0;line-height:1.05}
+h1{font-size:clamp(28px,4vw,40px)}
+h2{font-size:22px;margin-bottom:12px}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:1.5px solid var(--ink);background:var(--bg);border-radius:8px;min-height:44px;padding:0 14px;font-weight:600}
+button:hover{background:var(--panel)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.chk:focus-within{outline:3px solid #3a7bff;outline-offset:2px}
+button.ghost{border-color:var(--line)}
+button.on{background:var(--ink);color:var(--bg)}
+input,select,textarea{border:1.5px solid var(--line);border-radius:8px;background:var(--bg);min-height:44px;padding:8px 10px;width:100%}
+textarea{min-height:60px;resize:vertical}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;padding-bottom:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.wk{font-family:"Space Grotesk";font-weight:700;font-size:18px;white-space:nowrap;padding:0 6px}
+.sav{color:var(--mute);font-size:13px;min-width:7em}
+.focus{background:var(--dtc)}
+.focus.wholesale{background:var(--whs)}
+.fhead{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;margin-bottom:20px}
+.big{font-family:"Space Grotesk";font-weight:700;font-size:clamp(30px,5vw,52px);line-height:1.02;letter-spacing:-.02em}
+.sub{color:color-mix(in srgb,var(--ink) 72%,transparent)}
+.meter{width:min(320px,100%)}
+.meter b{font-family:"Space Grotesk";font-size:32px}
+.bar{height:10px;border-radius:5px;background:color-mix(in srgb,var(--ink) 15%,transparent);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--ink)}
+.flow{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;position:relative}
+.st{position:relative;padding:12px 10px 10px;border-top:3px solid var(--ink);min-height:120px}
+.st::before{content:"";position:absolute;top:-9px;left:10px;width:15px;height:15px;border-radius:50%;background:var(--ink);border:3px solid var(--bg)}
+.st.wait{border-top-color:var(--hot)}
+.st.wait::before{background:var(--hot)}
+.st h3{font-size:15px;margin:6px 0 2px}
+.st small{display:block;color:color-mix(in srgb,var(--ink) 65%,transparent);font-size:13px;line-height:1.3;margin-bottom:8px}
+.tok{display:block;font-size:13px;font-weight:600;background:var(--bg);border-radius:6px;padding:4px 8px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:0;min-height:0;width:100%;text-align:left}
+.loop{grid-column:4 / 6;font-size:13px;text-align:center;margin-top:4px;color:var(--hot);font-weight:600}
+.loop::before{content:"";display:block;height:10px;border:2px solid var(--hot);border-top:0;border-radius:0 0 10px 10px;margin:0 20% 4px}
+.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.card{border:1.5px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;background:var(--bg)}
+.card.done{opacity:.7}
+.ch{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.type{font-size:13px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--panel);white-space:nowrap}
+.ch input{font-weight:600}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:8px}
+.lbl{font-size:13px;color:var(--mute);margin:8px 0 4px}
+.fn{display:flex;gap:8px;align-items:center;background:var(--panel);border-radius:8px;padding:6px 6px 6px 10px}
+.fn code{flex:1;font-size:13px;overflow-wrap:anywhere}
+.fn button{min-height:36px;font-size:14px}
+.wait-tag{color:var(--hot);font-weight:600;font-size:13px}
+.days{display:grid;gap:14px}
+.day{border-top:2px solid var(--ink);padding-top:8px}
+.day.today{border-top-color:var(--hot)}
+.day h3{font-size:17px;display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}
+.day h3 span{font-family:Inter;font-weight:500;font-size:13px;color:var(--mute);letter-spacing:0}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;border-radius:6px;cursor:pointer}
+.chk:hover{background:var(--panel)}
+.chk input{width:22px;height:22px;min-height:0;margin:1px 0 0;flex:none;accent-color:var(--ink)}
+.chk.x span{text-decoration:line-through;color:var(--mute)}
+.chk .del{margin-left:auto;min-height:32px;padding:0 10px;font-size:13px}
+.add{display:flex;gap:8px;margin-top:6px}
+.add input{min-height:40px}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px 20px}
+details summary{cursor:pointer;font-family:"Space Grotesk";font-weight:700;font-size:20px;min-height:44px;display:flex;align-items:center}
+.note{font-size:13px;color:var(--mute)}
+.empty{color:var(--mute);padding:12px 0}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}.loop{display:none}}
+@media(max-width:520px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.st{min-height:0}.g2{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s ease}}
+</style>
+</head>
+<body>
+<div id="app"><div class="band"><h1>Weekly content run sheet</h1><p>Loading…</p></div></div>
+<script type="application/json" id="state">{"v":1,"savedAt":0,"settings":{"approver":"Jen","anchor":"2026-12-07","anchorFocus":"dtc","brands":[{"id":"conforma","name":"Conforma"},{"id":"b2","name":"Into Advertising"}]},"template":null,"weeks":{}}</script>
+<script id="main">
+{
+const STAGES=[
+ ["draft","Drafting","Copy, caption, blog draft"],
+ ["design","Designing","Slides in Canva, images"],
+ ["qa","Self-check","Spelling, links, CTA, tags"],
+ ["jen","With approver","Sent for review",1],
+ ["rev","Revising","Making their edits",1],
+ ["ok","Approved","Approval in writing"],
+ ["drive","Filed in Drive","Finals saved & named"],
+ ["live","Scheduled / live","Posted or queued"]];
+const DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday"];
+const FOCUS={dtc:"Direct-to-consumer",wholesale:"Wholesale"};
+const DEF_TASKS=[
+ [0,"Confirm this week's focus and pick the carousel and blog topics"],
+ [0,"Check last week's numbers: carousel saves/shares, blog traffic"],
+ [0,"Write carousel copy and caption, hashtags, alt text"],
+ [0,"Outline the blog: keyword, headings, CTA"],
+ [1,"Design carousel slides"],
+ [1,"Write the full blog draft and pick images"],
+ [2,"Self-check both pieces: spelling, links, brand voice, CTA"],
+ [2,"Send carousel + blog to {A} for approval (one message, both links)"],
+ [3,"Make {A}'s revisions and resend"],
+ [3,"Get final approval in writing"],
+ [3,"Export finals and file them in Drive with the standard name"],
+ [3,"Schedule the carousel and the blog post"],
+ [4,"Confirm both went live and look right"],
+ [4,"Update the content log / tracker"],
+ [4,"Pick next week's topics (other focus)"],
+ [4,"Send {A} a short weekly recap"]];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const parse=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const monday=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+const nice=d=>d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
+let S=JSON.parse(document.getElementById("state").textContent);
+let art=null,timer=null,status="";
+const ui=(()=>{try{return JSON.parse(localStorage.getItem("runsheet-ui")||"{}")}catch(e){return{}}})();
+ui.week=ui.week||ymd(monday(new Date()));
+ui.brand=ui.brand||S.settings.brands[0].id;
+const keepUI=()=>{try{localStorage.setItem("runsheet-ui",JSON.stringify({week:ui.week,brand:ui.brand,edit:ui.edit}))}catch(e){}};
+function ensureTemplate(){
+ if(!S.template){S.template={};}
+ for(const b of S.settings.brands){if(!S.template[b.id])S.template[b.id]=DEF_TASKS.map(([d,t])=>({id:uid(),d,t}))}
+}
+function focusOf(wk){
+ const w=S.weeks[wk+"|"+ui.brand];if(w&&w.focus)return w.focus;
+ const n=Math.round((parse(wk)-parse(S.settings.anchor))/6048e5);
+ const a=S.settings.anchorFocus;return n%2===0?a:(a==="dtc"?"wholesale":"dtc");
+}
+function week(){
+ const k=ui.week+"|"+ui.brand;
+ if(!S.weeks[k])S.weeks[k]={checks:{},pieces:[{id:uid(),type:"Carousel",title:"",stage:"draft",link:"",note:""},{id:uid(),type:"Blog",title:"",stage:"draft",link:"",note:""}]};
+ return S.weeks[k];
+}
+const brand=()=>S.settings.brands.find(b=>b.id===ui.brand)||S.settings.brands[0];
+const A=()=>S.settings.approver||"approver";
+const slug=s=>String(s||"untitled").trim().replace(/[^\w]+/g,"-").replace(/^-|-$/g,"")||"untitled";
+function fname(p){return ui.week+"_"+slug(brand().name)+"_"+(focusOf(ui.week)==="dtc"?"DTC":"Wholesale")+"_"+(p.type==="Carousel"?"IG-Carousel":"Blog")+"_"+slug(p.title)+"_FINAL"}
+function folder(){const d=parse(ui.week);return brand().name+" / Marketing / "+d.getFullYear()+" / "+String(d.getMonth()+1).padStart(2,"0")+" "+d.toLocaleDateString("en-US",{month:"long"})+" / Week of "+nice(d)+" – "+FOCUS[focusOf(ui.week)]}
+
+function render(){
+ ensureTemplate();
+ const W=week(),f=focusOf(ui.week),wd=parse(ui.week),nx=new Date(wd);nx.setDate(nx.getDate()+7);
+ const tasks=S.template[ui.brand];
+ const done=tasks.filter(t=>W.checks[t.id]).length,pd=W.pieces.filter(p=>p.stage==="live").length;
+ const tot=tasks.length+W.pieces.length,pct=tot?Math.round((done+pd)/tot*100):0;
+ const thisMon=ymd(monday(new Date())),todayIdx=ui.week===thisMon?(new Date().getDay()+6)%7:-1;
+ const waiting=W.pieces.filter(p=>p.stage==="jen");
+ const nameOf=p=>p.title||("Untitled "+p.type.toLowerCase());
+ let h=`<div class="band"><div class="wrap"><div class="top"><div><h1>Weekly content run sheet</h1>
+ <div class="row" style="margin-top:10px">${S.settings.brands.map(b=>`<button class="${b.id===ui.brand?"on":"ghost"}" data-act="brand" data-id="${esc(b.id)}">${esc(b.name)}</button>`).join("")}</div></div>
+ <div class="row"><button class="ghost" data-act="wk" data-n="-1" aria-label="Previous week">‹</button><span class="wk">Week of ${nice(wd)}</span><button class="ghost" data-act="wk" data-n="1" aria-label="Next week">›</button>${ui.week!==thisMon?`<button class="ghost" data-act="today">This week</button>`:""}<span class="sav" id="sav">${esc(status)}</span></div></div></div></div>
+ <section class="band focus ${f}"><div class="wrap"><div class="fhead"><div><div class="big">${FOCUS[f]} week</div>
+ <div class="sub">${esc(brand().name)} · next week (${nice(nx)}) is ${FOCUS[focusOf(ymd(nx))]}${W.focus?" · focus set by hand":""}</div></div>
+ <div class="meter"><b>${pct}%</b> of this week done<div class="bar"><i style="width:${pct}%"></i></div>
+ <div class="sub" style="font-size:13px;margin-top:6px">${done}/${tasks.length} tasks · ${pd}/${W.pieces.length} pieces live${waiting.length?` · <span class="wait-tag">${waiting.length} waiting on ${esc(A())}</span>`:""}</div></div></div>
+ <div class="flow">${STAGES.map(([id,n,d,w])=>`<div class="st${w?" wait":""}"><h3>${n==="With approver"?"With "+esc(A()):n}</h3><small>${d}</small>${W.pieces.filter(p=>p.stage===id).map(p=>`<button class="tok" data-act="jump" data-id="${p.id}">${p.type==="Carousel"?"▦":"¶"} ${esc(nameOf(p))}</button>`).join("")}</div>`).join("")}
+ <div class="loop">changes requested → revise → resend</div></div></div></section>
+ <div class="band"><div class="wrap main"><section><h2>This week's pieces</h2>
+ ${W.pieces.length?"":`<p class="empty">No pieces yet. Add a carousel or a blog below.</p>`}
+ ${W.pieces.map(p=>{const i=STAGES.findIndex(s=>s[0]===p.stage),nxt=STAGES[i+1];return `<article class="card${p.stage==="live"?" done":""}" id="p-${p.id}">
+ <div class="ch"><span class="type">${p.type==="Carousel"?"IG carousel":"Blog"}</span><input id="t-${p.id}" data-f="title" data-id="${p.id}" value="${esc(p.title)}" placeholder="Topic or working title" aria-label="Title"></div>
+ <div class="g2"><select id="s-${p.id}" data-f="stage" data-id="${p.id}" aria-label="Stage">${STAGES.map(([id,n])=>`<option value="${id}"${id===p.stage?" selected":""}>${n==="With approver"?"With "+esc(A()):n}</option>`).join("")}</select>
+ ${nxt?`<button data-act="next" data-id="${p.id}">${p.stage==="jen"?"Approved ✓":p.stage==="rev"?"Resend to "+esc(A()):"Next: "+(nxt[1]==="With approver"?"send to "+esc(A()):nxt[1])}</button>`:`<button class="ghost" disabled>Done</button>`}</div>
+ ${p.stage==="jen"?`<button class="ghost" data-act="changes" data-id="${p.id}" style="margin-bottom:8px">${esc(A())} asked for changes</button>`:""}
+ <div class="lbl">Drive file name</div><div class="fn"><code>${esc(fname(p))}</code><button class="ghost" data-act="copy" data-v="${esc(fname(p))}">Copy</button></div>
+ <div class="lbl">Drive / Canva / draft link</div><input id="l-${p.id}" data-f="link" data-id="${p.id}" value="${esc(p.link)}" placeholder="Paste the link once it's filed">
+ ${/^https:\/\//.test(p.link)?`<p class="note" style="margin:4px 0 0"><a href="${esc(p.link)}" target="_blank" rel="noopener">Open link</a></p>`:""}
+ <div class="lbl">Notes / ${esc(A())}'s feedback</div><textarea id="n-${p.id}" data-f="note" data-id="${p.id}" placeholder="What changed, what was asked for">${esc(p.note)}</textarea>
+ <div class="row" style="margin-top:8px;justify-content:flex-end"><button class="ghost" data-act="delp" data-id="${p.id}">Remove piece</button></div></article>`}).join("")}
+ <div class="row"><button class="ghost" data-act="addp" data-t="Carousel">+ IG carousel</button><button class="ghost" data-act="addp" data-t="Blog">+ Blog</button></div>
+ <div class="lbl" style="margin-top:20px">Drive folder for this week</div><div class="fn"><code>${esc(folder())}</code><button class="ghost" data-act="copy" data-v="${esc(folder())}">Copy</button></div>
+ </section>
+ <section><div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="margin:0">Day by day</h2><button class="${ui.edit?"on":"ghost"}" data-act="edit">${ui.edit?"Done editing":"Edit routine"}</button></div>
+ ${ui.edit?`<p class="note">Changes here update ${esc(brand().name)}'s routine for every week.</p>`:""}
+ <div class="days">${DAYS.map((dn,di)=>{const ts=tasks.filter(t=>t.d===di),dd=new Date(wd);dd.setDate(dd.getDate()+di);return `<div class="day${di===todayIdx?" today":""}"><h3>${dn}<span>${nice(dd)}${di===todayIdx?" · today":""} · ${ts.filter(t=>W.checks[t.id]).length}/${ts.length}</span></h3>
+ ${ts.map(t=>`<label class="chk${W.checks[t.id]?" x":""}"><input type="checkbox" id="c-${t.id}" data-act="chk" data-id="${t.id}"${W.checks[t.id]?" checked":""}><span>${esc(t.t.replace(/\{A\}/g,A()))}</span>${ui.edit?`<button class="ghost del" data-act="delt" data-id="${t.id}">Remove</button>`:""}</label>`).join("")}
+ ${ui.edit?`<form class="add" data-d="${di}"><input id="a-${di}" placeholder="Add a ${dn} task" aria-label="New ${dn} task"><button>Add</button></form>`:""}</div>`}).join("")}</div>
+ </section></div></div>
+ <div class="band" style="padding-top:0"><div class="wrap"><details><summary>Settings</summary><div class="set" style="margin-top:12px">
+ <div><div class="lbl">Approver</div><input id="set-a" data-s="approver" value="${esc(S.settings.approver)}"></div>
+ ${S.settings.brands.map((b,i)=>`<div><div class="lbl">Company ${i+1}</div><input id="set-b${i}" data-s="brand" data-i="${i}" value="${esc(b.name)}"></div>`).join("")}
+ <div><div class="lbl">This week's focus (override)</div><select id="set-f" data-s="focus"><option value="">Automatic (alternates weekly)</option>${Object.entries(FOCUS).map(([k,v])=>`<option value="${k}"${W.focus===k?" selected":""}>${v}</option>`).join("")}</select></div>
+ </div><p class="note">The rotation starts from the week of ${nice(parse(S.settings.anchor))} as ${FOCUS[S.settings.anchorFocus]} and alternates every Monday. Use the override for holiday weeks. Ticks are saved for everyone who opens this page.</p></details></div></div>`;
+ $("#app").innerHTML=h;
+}
+function doc(){
+ const st=JSON.stringify(S).replace(/</g,"\\u003c");
+ const head=document.head.cloneNode(true);
+ const keep=["META","TITLE","LINK","STYLE"];
+ [...head.children].forEach(c=>{if(!keep.includes(c.tagName)||(c.tagName==="STYLE"&&c.id!=="css")||(c.tagName==="LINK"&&!/fonts\.g/.test(c.href||"")))c.remove()});
+ return "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n"+head.innerHTML.trim()+"\n</head>\n<body>\n<div id=\"app\"><div class=\"band\"><h1>Weekly content run sheet</h1><p>Loading…</p></div></div>\n<script type=\"application/json\" id=\"state\">"+st+"<\/script>\n<script id=\"main\">"+document.getElementById("main").textContent+"<\/script>\n</body>\n</html>\n";
+}
+function setStatus(s){status=s;const e=$("#sav");if(e)e.textContent=s}
+function save(fast){
+ S.savedAt=Date.now();
+ try{localStorage.setItem("runsheet-state",JSON.stringify(S))}catch(e){}
+ clearTimeout(timer);setStatus(art?"Saving…":"Saved on this device");
+ if(!art)return;
+ timer=setTimeout(()=>{art.publish(doc()).then(()=>setStatus("Saved")).catch(e=>setStatus(/not_(granted|writer)/.test(String(e&&(e.code||e.message)))?"View only":"Not saved, try again"))},fast?300:1600);
+}
+const app=$("#app");
+app.addEventListener("click",e=>{
+ const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,id=b.dataset.id,W=week();
+ const P=()=>W.pieces.find(p=>p.id===id);
+ if(a==="chk"){W.checks[id]=b.checked;if(!b.checked)delete W.checks[id];render();save();return}
+ e.preventDefault();
+ if(a==="brand"){ui.brand=id;keepUI();render()}
+ else if(a==="wk"){const d=parse(ui.week);d.setDate(d.getDate()+7*+b.dataset.n);ui.week=ymd(d);keepUI();render()}
+ else if(a==="today"){ui.week=ymd(monday(new Date()));keepUI();render()}
+ else if(a==="edit"){ui.edit=!ui.edit;keepUI();render()}
+ else if(a==="next"){const p=P(),i=STAGES.findIndex(s=>s[0]===p.stage);p.stage=p.stage==="jen"||p.stage==="rev"?(p.stage==="jen"?"ok":"jen"):STAGES[i+1][0];render();save()}
+ else if(a==="changes"){P().stage="rev";render();save();$("#n-"+id)?.focus()}
+ else if(a==="addp"){const p={id:uid(),type:b.dataset.t,title:"",stage:"draft",link:"",note:""};W.pieces.push(p);render();save();$("#t-"+p.id)?.focus()}
+ else if(a==="delp"){const p=P();if(b.dataset.sure){W.pieces=W.pieces.filter(x=>x!==p);render();save()}else{b.dataset.sure=1;b.textContent="Tap again to remove";}}
+ else if(a==="delt"){S.template[ui.brand]=S.template[ui.brand].filter(t=>t.id!==id);render();save()}
+ else if(a==="jump"){const el=$("#p-"+id);el?.scrollIntoView({behavior:"smooth",block:"center"});$("#t-"+id)?.focus({preventScroll:true})}
+ else if(a==="copy"){navigator.clipboard?.writeText(b.dataset.v).then(()=>{b.textContent="Copied"},()=>{b.textContent="Select & copy"});setTimeout(()=>{b.textContent="Copy"},1500)}
+});
+app.addEventListener("change",e=>{
+ const t=e.target,W=week();
+ if(t.dataset.f){const p=W.pieces.find(x=>x.id===t.dataset.id);if(!p)return;p[t.dataset.f]=t.value;render();save()}
+ else if(t.dataset.s){const k=t.dataset.s;
+  if(k==="approver")S.settings.approver=t.value.trim()||"Jen";
+  else if(k==="brand")S.settings.brands[+t.dataset.i].name=t.value.trim()||"Company";
+  else if(k==="focus"){if(t.value)W.focus=t.value;else delete W.focus}
+  render();save()}
+});
+app.addEventListener("submit",e=>{
+ e.preventDefault();const f=e.target,inp=f.querySelector("input"),v=inp.value.trim();if(!v)return;
+ S.template[ui.brand].push({id:uid(),d:+f.dataset.d,t:v});render();save();$("#a-"+f.dataset.d)?.focus();
+});
+render();
+if(window.claude&&window.claude.use){
+ window.claude.use("artifact").then(x=>{art=x;if(!art)fallback();else setStatus("")}).catch(fallback);
+}else fallback();
+function fallback(){
+ art=null;
+ try{const L=JSON.parse(localStorage.getItem("runsheet-state")||"null");if(L&&L.savedAt>(S.savedAt||0)){S=L;render()}}catch(e){}
+}
+}
+</script>
+</body>
+</html>
